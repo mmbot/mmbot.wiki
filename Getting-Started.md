@@ -2,7 +2,7 @@ To get started with mmbot, you can run from source or use NuGet and create your 
 
 # Running from source
 1. Clone this repo or download the source and build the solution.
-2. Modify the Program.cs file in the MMBot.Runner project to connect to your own chat app.
+2. Modify the Program.cs file in the MMBot.Runner project to connect to your own chat app. - More info in [[Configuring mmbot]]
 
 # Using NuGet
 1. Create a console app.
