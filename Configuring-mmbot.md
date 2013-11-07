@@ -17,6 +17,8 @@ var config = new Dictionary<string, string>
 var robot = Robot.Create<JabbrAdapter>("mmbot", config, LoggerConfigurator.GetConsoleLogger(LogLevel.Info));
 ```
 
+Below are instructions on configuring adapters (chat rooms). Note, you can use multiple adapters at the same time.
+
 # Configuring jabbr
 [Jabbr](http://about.jabbr.net/) is a chatroom platform built using of Microsoft ASP.Net SignalR by David Fowler. You can host your own instance of jabbr or use the free one at http://jabbr.net
 
@@ -43,4 +45,19 @@ Now use the following configuration variables to setup mmbot.
 * MMBOT_HIPCHAT_USERNAME - The username from the above link
 * MMBOT_HIPCHAT_PASSWORD - The account password
 * MMBOT_HIPCHAT_ROOMS - A comma delimited list of rooms for mmbot to join e.g. ROOM1,ROOM2,ROOM3
+
+# Configuring XMPP
+
+The XMPP adapter is primarily designed to be a direct line of communication as opposed to a shared chat environment. The idea is that you can use this adapter to send mmbot direct messages that you wouldn't want to pollute your main chat room with. e.g. starting builds, ad-hoc queries.
+
+The XMPP adapter has been tested against Google Talk.
+
+Firstly setup a google talk account for mmbot, sign into hangouts and add the people you wish mmbot to chat with manually. (In the future this step could be automated by recognising pre-defined domains but an issue would still remain with google apps accounts as the contact's real email address is not used in the XMPP jid name).
+
+Use the following configuration parameters:
+
+* MMBOT_XMPP_HOST -  Typically gmail.com or your google apps domain e.g. mydomain.com
+* MMBOT_XMPP_CONNECT_HOST - in the case of GTalk this is always talk.google.com
+* MMBOT_XMPP_USERNAME - the part of mmbot's email address before the @
+* MMBOT_XMPP_PASSWORD - the password
 
