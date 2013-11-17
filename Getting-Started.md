@@ -1,14 +1,48 @@
 To get started with mmbot, you can run from source or use NuGet and create your own runner.
 
+
+# Running from Chocolatey
+The best plan is to use [chocolatey](https://chocolatey.org/)...
+
+```PowerShell
+# install scriptcs if you like. mmbot includes what it needs from scriptcs but it makes package installation easier
+cinst scriptcs
+
+# chocolatey can install mmbot globally
+cinst mmbot
+
+# Now create a folder to host the scripts and config, then from that dir...
+mmbot --init
+
+# You're ready to go...
+mmbot
+
+
+```
+
+When you need an adapter to talk to your chat rooms
+
+```PowerShell
+scriptcs install mmbot.jabbr
+```
+or if you don't have scriptcs...
+```PowerShell
+nuget install mmbot.jabbr -o packages
+```
+
+When you want a script that is in nuget
+
+```PowerShell
+scriptcs install mmbot.spotify
+```
+...or simply drop the .csx file in the "scripts" folder
+...or even better use the scriptthis and scriptthat scripts to input them inline or pull from a gist!!!
+
 # Running from source
 1. Clone this repo or download the source and build the solution.
-2. Modify the Program.cs file in the MMBot.Runner project to connect to your own chat app. - More info in [[Configuring mmbot]]
+2. Run the mmbot project. - More info in [[Configuring mmbot]]
 
-# Using NuGet
-1. Create a console app.
-2. From NuGet install either MMBot.Jabbr or MMBot.HipChat and replicate the Program.cs file in MMBot.Runner to setup and configure your own bot
-
-# Why no scriptcs
+# Why no launching from scriptcs
 I really wanted to be able to start mmbot from scriptcs but there are currently a number of blockers.
 
 * One of the packages that scriptcs uses does not play nice with scriptcs.
