@@ -38,6 +38,8 @@ scriptcs install mmbot.spotify
 ...or simply drop the .csx file in the "scripts" folder
 ...or even better use the scriptthis and scriptthat scripts to input them inline or pull from a gist!!!
 
+To configure the bot read [[Configuring mmbot]]
+
 # Running from source
 1. Clone this repo or download the source and build the solution.
 2. Run the mmbot project. - More info in [[Configuring mmbot]]
