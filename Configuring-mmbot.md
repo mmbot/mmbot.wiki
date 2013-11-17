@@ -1,9 +1,21 @@
 To configure mmbot to join your chatroom and respond to messages follow the steps below for your platform.
 
 # How configuration works
-In mmbot configuration can be done using environment variables or by passing key/value parameters to the mmbot Robot in code. When mmbot tries to resolve a configuration variable it will always look in the values passed to it in code first then in the environment variable.
+In mmbot configuration can be done using the mmbot.ini file, environment variables or by passing key/value parameters to the mmbot Robot in code. When mmbot tries to resolve a configuration variable it will always look in the values passed to it in the ini file or code first then in the environment variable.
 
-Below is an example of configuring the mmbot robot in code.
+The ini file approach maps a section and key to the following runtime key: MMBOT_[SECTION]_[KEY]
+
+Below is an example mmbot.ini file for configuring mmbot. This need to reside in the working directory.
+
+```
+[JABBR]
+HOST = https://jabbr.net/
+NICK = mmbot
+PASSWORD = password
+ROOMS = mmbottest,markermetro
+```
+
+Below is the equivalent example of configuring the mmbot robot in code. 
 
 ```c#
 var config = new Dictionary<string, string>
@@ -60,4 +72,3 @@ Use the following configuration parameters:
 * MMBOT_XMPP_CONNECT_HOST - in the case of GTalk this is always talk.google.com
 * MMBOT_XMPP_USERNAME - the part of mmbot's email address before the @
 * MMBOT_XMPP_PASSWORD - the password
-
