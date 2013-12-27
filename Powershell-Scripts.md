@@ -1,5 +1,3 @@
-#Powershell Scripts
-
 An optional powershell package is available to provide the option to execute powershell commands from mmbot.
 
 First add the powershell package to your mmbot working directory using nuget:
