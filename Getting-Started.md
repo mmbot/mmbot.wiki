@@ -38,6 +38,8 @@ scriptcs install mmbot.scriptit
 ...or simply drop the .csx file in the "scripts" folder
 ...or even better use the scriptthis and scriptthat scripts to input them inline or pull from a gist!!!
 
+See [[Powershell scripts]] for when you want to execute powershell commands.
+
 To configure the bot read [[Configuring mmbot]]
 
 # Running from source
