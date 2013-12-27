@@ -44,6 +44,16 @@ To configure the bot read [[Configuring mmbot]]
 1. Clone this repo or download the source and build the solution.
 2. Run the mmbot project. - More info in [[Configuring mmbot]]
 
+# Running as a service
+To run mmbot as a windows service you will need to reference the mmbot executable.  If you installed using chocolatey the executable should be under "%ChocolateyInstall%\lib\mmbot.0.9.2\tools\mmbot\mmbot.exe" or if running from source the location of your bin\build directory.
+
+You'll also need to use the -d or --directory switch to specify where your mmbot initialized directory is located since windows services' working directory is under the system32 folder.  You can skip the -d switch and initialize the system32 directory but it is not recommended.
+
+An example of creating the windows service:
+`> sc create MMBotService binPath= "%ChocolateyInstall%\lib\mmbot.0.9.2\tools\mmbot\mmbot.exe" -d D:\MMBotData`
+
+From here you can start the service using `net start MMBotService` or from powershell `Start-Service MMBotService`.  You may also wish to set such options as the logon account and startup options using the services console (services.msc).
+
 # Why no launching from scriptcs
 I really wanted to be able to start mmbot from scriptcs but there are currently a number of blockers.
 
