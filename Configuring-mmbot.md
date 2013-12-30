@@ -42,6 +42,7 @@ In your runner you need to provide the following configuration parameters
 * MMBOT_JABBR_NICK - The username of the bot e.g. mmbot
 * MMBOT_JABBR_PASSWORD - The bot account password.
 * MMBOT_JABBR_ROOMS - a comma delimited list of rooms for mmbot to join e.g. ROOM1,ROOM2,ROOM3
+* MMBOT_JABBR_LOGROOMS - an optional comma delimited list of rooms for mmbot to join and post log messages to
 
 # Configuring HipChat
 [HipChat](http://www.hipchat.com) Hipchat is a commercial product that is free for up to 5 users on their hosted site with paid options for more users. The HipChat implementation in mmbot uses XMPP.
@@ -57,6 +58,7 @@ Now use the following configuration variables to setup mmbot.
 * MMBOT_HIPCHAT_USERNAME - The username from the above link
 * MMBOT_HIPCHAT_PASSWORD - The account password
 * MMBOT_HIPCHAT_ROOMS - A comma delimited list of rooms for mmbot to join e.g. ROOM1,ROOM2,ROOM3
+* MMBOT_HIPCHAT_LOGROOMS - an optional comma delimited list of rooms for mmbot to join and post log messages to
 
 # Configuring XMPP
 
