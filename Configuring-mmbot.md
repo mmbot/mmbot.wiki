@@ -74,3 +74,6 @@ Use the following configuration parameters:
 * MMBOT_XMPP_CONNECT_HOST - in the case of GTalk this is always talk.google.com
 * MMBOT_XMPP_USERNAME - the part of mmbot's email address before the @
 * MMBOT_XMPP_PASSWORD - the password
+* MMBOT_XMPP_CONFERENCE_SERVER - specifies the conference server to use if joining a room
+* MMBOT_XMPP_ROOMS - A comma separated list of room names that mmbot should join
+* MMBOT_XMPP_LOGROOMS - A comma separated list of room names that mmbot should join and post log messages to
