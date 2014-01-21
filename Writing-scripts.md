@@ -6,7 +6,7 @@ mmbot out of the box doesn't do too much, but it is an extensible, scriptable ro
 
 There are three main sources to load scripts from:
 
-* all scripts __bundled__ with your hubot installation under `scripts/` dir. You may need to initialise this dir with ```mmbot --init``` first
+* all scripts __bundled__ with your mmbot installation under `scripts/` dir. You may need to initialise this dir with ```mmbot --init``` first
 * __community scripts__ contributed to the [mmbot.scripts](http://mmbot.github.io/mmbot.scripts/catalog.html) repo and downloadable via the ```mmbot scripts``` and ```mmbot download script xxx``` commands
 * scripts loaded from external __nuget packages__ in the `/packages` dir. These can be compiled ```IMMBotScript``` implementations or `.csx` files. mmbot will automatically probe these packages for scripts
 
@@ -239,7 +239,7 @@ var leaveReplies = new []{"Are you still there?", "Target lost", "Searching"};
 Mmbot can access the configuration of the environment he's running in, normally this would be the mmbot.ini file, using robot.GetConfigVariable("MMBOT_SECTION_KEY"). This can be used to configure how scripts are run, with the convention being to use the `MMBOT_SECTION_KEY` format e.g. `MMBOT_JABBR_USERNAME`.
 
 ```c#
-var answer = robot.GetConfigVariable("HUBOT_LIFE_ANSWER_TO_THE_ULTIMATE_QUESTION_OF_LIFE_THE_UNIVERSE_AND_EVERYTHING");
+var answer = robot.GetConfigVariable("MMBOT_LIFE_ANSWER_TO_THE_ULTIMATE_QUESTION_OF_LIFE_THE_UNIVERSE_AND_EVERYTHING");
 
 robot.Respond("what is the answer to the ultimate question of life", msg => {
     msg.Send( answer + ", but what is the question?");
@@ -251,7 +251,7 @@ Take care to make sure the script can load if it's not defined, give the Mmbot d
 Here we can default to something:
 
 ```c#
-answer = robot.GetConfigVariable("HUBOT_LIFE_ANSWER_TO_THE_ULTIMATE_QUESTION_OF_LIFE_THE_UNIVERSE_AND_EVERYTHING") ??  "42";
+answer = robot.GetConfigVariable("MMBOT_LIFE_ANSWER_TO_THE_ULTIMATE_QUESTION_OF_LIFE_THE_UNIVERSE_AND_EVERYTHING") ??  "42";
 
 robot.Respond("what is the answer to the ultimate question of life", msg => {
     msg.Send( answer + ", but what is the question?");
@@ -261,10 +261,10 @@ robot.Respond("what is the answer to the ultimate question of life", msg => {
 And lastly, we can log the problem:
 
 ```c#
-answer = robot.GetConfigVariable("HUBOT_LIFE_ANSWER_TO_THE_ULTIMATE_QUESTION_OF_LIFE_THE_UNIVERSE_AND_EVERYTHING")
+answer = robot.GetConfigVariable("MMBOT_LIFE_ANSWER_TO_THE_ULTIMATE_QUESTION_OF_LIFE_THE_UNIVERSE_AND_EVERYTHING")
 
 if(answer == null){
-  robot.Logger.Error("The config variable HUBOT_LIFE_ANSWER_TO_THE_ULTIMATE_QUESTION_OF_LIFE_THE_UNIVERSE_AND_EVERYTHING is not defined");
+  robot.Logger.Error("The config variable MMBOT_LIFE_ANSWER_TO_THE_ULTIMATE_QUESTION_OF_LIFE_THE_UNIVERSE_AND_EVERYTHING is not defined");
 }
 else {
   robot.Respond("what is the answer to the ultimate question of life", msg => {
@@ -291,7 +291,7 @@ The most common use of this is for providing HTTP end points for services with w
 
 ```c#
 
-  robot.Router.Post("/hubot/chatsecrets/{room}", context => {
+  robot.Router.Post("/mmbot/chatsecrets/{room}", context => {
     var room = req.Params()["room"]
     var data = context.ReadBodyAsJson()
     var secret = data["secret"].ToString();
@@ -307,10 +307,10 @@ Mmbot can also respond to events which can be used to pass data between scripts.
 One use case for this would be to have one script for handling interactions with a service, and then emitting events as they come up. For example, we could have a script that receives data from a GitHub post-commit hook, make that emit commits as they come in, and then have another script act on those commits.
 
 ```c#
-  robot.Router.Post("/hubot/gh-commits", context => {
+  robot.Router.Post("/mmbot/gh-commits", context => {
     robot.Emit("commit", new Dictionary<string, string> {
-        {"User","hubot user object"},
-        {"Repo", "https://github.com/github/hubot"},
+        {"User","mmbot user object"},
+        {"Repo", "https://github.com/github/mmbot"},
         {"Hash", "2e1951c089bd865839328592ff673d2f08153643"}
     }
   });
@@ -328,7 +328,7 @@ If you provide an event, it's highly recommended to include a mmbot user or room
 
 ## Documenting Scripts
 
-Hubot scripts can be documented with comments at the top of their file, for example:
+Mmbot scripts can be documented with comments at the top of their file, for example:
 
 ```c#
 /**
