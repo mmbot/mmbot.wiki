@@ -162,4 +162,228 @@ robot.Http("https://midnight-train")
       }
 
       # rest of your code
+  });
 ```
+`body` is the response's body as a string, the thing you probably care about the most:
+
+```c#
+  robot.Http("https://midnight-train")
+    .Get((err, res, body) => {
+      # error checking code here
+
+      msg.Send"Got back " + body);
+  });
+```
+
+### JSON
+
+If you are talking to APIs, there are helpers for dealing with JSON or Xml. When making the `robot.Http` call, you can use the `GetJson()` or `GetXml()` overloads:
+
+```c#
+  robot.Http("https://midnight-train")
+    .header('Accept', 'application/json')
+    .GetJson((err, res, body) => {
+      # error checking code here
+
+      msg.Send(body["passenger"].ToString() + " taking midnight train going " + body["destination"].ToString());
+  });
+```
+
+### XML
+
+As above you can use the `GetXml()` overload. Check the sample scripts and script catalog for usage.
+
+### Screen scraping
+
+For those times that there isn't an API, there's always the possibility of screen-scraping. For this you can use the `GetHtml()` overload which returns an HtmlDocument from the Html Agility Pack.
+
+
+## Random
+
+A common pattern is to hear or respond to commands, and send with a random funny image or line of text from an array of possibilities. It's annoying to do this in out of the box, so mmbot includes a convenience method:
+
+```c#
+var lulz = new []{"lol", "rofl", "lmao"};
+
+msg.Send(msg.Random(lulz));
+```
+
+## Topic
+
+Mmbot can react to a room's topic changing, assuming that the adapter supports it.
+
+```c#
+  robot.Topic( msg => {
+    msg.Send(msg.Message.Text + "? That's a Paddlin'");
+  });
+```
+
+## Entering and leaving
+
+Mmbot can see users entering and leaving, assuming that the adapter supports it.
+
+```c#
+var enterReplies = new []{"Hi", "Target Acquired", "Firing", "Hello friend.", "Gotcha", "I see you"};
+var leaveReplies = new []{"Are you still there?", "Target lost", "Searching"};
+
+  robot.Enter(msg => {
+    msg.Send(msg.Random(enterReplies));
+  });
+  robot.Leave(msg => {
+    msg.Send(msg.random(leaveReplies));
+  });
+```
+
+## Configuration variables
+
+Mmbot can access the configuration of the environment he's running in, normally this would be the mmbot.ini file, using robot.GetConfigVariable("MMBOT_SECTION_KEY"). This can be used to configure how scripts are run, with the convention being to use the `MMBOT_SECTION_KEY` format e.g. `MMBOT_JABBR_USERNAME`.
+
+```c#
+var answer = robot.GetConfigVariable("HUBOT_LIFE_ANSWER_TO_THE_ULTIMATE_QUESTION_OF_LIFE_THE_UNIVERSE_AND_EVERYTHING");
+
+robot.Respond("what is the answer to the ultimate question of life", msg => {
+    msg.Send( answer + ", but what is the question?");
+});
+```
+
+Take care to make sure the script can load if it's not defined, give the Mmbot developer notes on how to define it, or default to something. All unhandled script exceptions are caught and logged. When possible and when it makes sense to, having a script work without any other configuration is preferred.
+
+Here we can default to something:
+
+```c#
+answer = robot.GetConfigVariable("HUBOT_LIFE_ANSWER_TO_THE_ULTIMATE_QUESTION_OF_LIFE_THE_UNIVERSE_AND_EVERYTHING") ??  "42";
+
+robot.Respond("what is the answer to the ultimate question of life", msg => {
+    msg.Send( answer + ", but what is the question?");
+});
+```
+
+And lastly, we can log the problem:
+
+```c#
+answer = robot.GetConfigVariable("HUBOT_LIFE_ANSWER_TO_THE_ULTIMATE_QUESTION_OF_LIFE_THE_UNIVERSE_AND_EVERYTHING")
+
+if(answer == null){
+  robot.Logger.Error("The config variable HUBOT_LIFE_ANSWER_TO_THE_ULTIMATE_QUESTION_OF_LIFE_THE_UNIVERSE_AND_EVERYTHING is not defined");
+}
+else {
+  robot.Respond("what is the answer to the ultimate question of life", msg => {
+      msg.Send( answer + ", but what is the question?");
+  });
+}
+```
+
+## Dependencies
+
+Mmbot uses [NuGet](http://nuget.org) to manage its dependencies. To add additional packages, add them via the command line using Nuget but make sure they go into the packages folder. For example, to add Octokit from the mmbot instance directory (the one that contains scripts and mmbot.ini), it'd look like:
+
+```
+nuget install Octokit -o packages
+```
+
+The `-o packages` parameter instructs NuGet to put the packages in the child `packages` folder.
+
+## HTTP Listener
+
+Mmbot includes support for an [Owin](http://owin.org) web framework to serve up HTTP requests called the Router. It listens on the port specified by the `MMBOT_ROUTER_PORT` configuration variable, and defaults to 80. To use the router you will first need to install a router package. For Nancy install the `mmbot.Router.Nancy` package using `nuget install mmbot.Router.Nancy -o packages`. An instance of a Nancy application is available at `robot.Router`. 
+
+The most common use of this is for providing HTTP end points for services with webhooks to push to, and have those show up in chat.
+
+```c#
+
+  robot.Router.Post("/hubot/chatsecrets/{room}", context => {
+    var room = req.Params()["room"]
+    var data = context.ReadBodyAsJson()
+    var secret = data["secret"].ToString();
+
+    robot.Speak(room, "I have a secret: " + secret);
+  });
+```
+
+## Events
+
+Mmbot can also respond to events which can be used to pass data between scripts. This is done by emulating node.js's [EventEmitter](http://nodejs.org/api/events.html#events_class_events_eventemitter) with `robot.Emit` and `robot.On`.
+
+One use case for this would be to have one script for handling interactions with a service, and then emitting events as they come up. For example, we could have a script that receives data from a GitHub post-commit hook, make that emit commits as they come in, and then have another script act on those commits.
+
+```c#
+  robot.Router.Post("/hubot/gh-commits", context => {
+    robot.Emit("commit", new Dictionary<string, string> {
+        {"User","hubot user object"},
+        {"Repo", "https://github.com/github/hubot"},
+        {"Hash", "2e1951c089bd865839328592ff673d2f08153643"}
+    }
+  });
+```
+
+```c#
+
+  robot.On<Dictionary<string, string>>("commit", commit => {
+    robot.Send(commit["User"], "Will now deploy " + commit["Hash"] + " from " + commit["Repo"] + "!");
+    #deploy code goes here
+  });
+```
+
+If you provide an event, it's highly recommended to include a mmbot user or room object in its data. This would allow for mmbot to notify a user or room in chat.
+
+## Documenting Scripts
+
+Hubot scripts can be documented with comments at the top of their file, for example:
+
+```c#
+/**
+* <description>
+*     Interfaces with the Giphy API
+* </description>
+*
+* <configuration>
+*     MMBOT_GIPHY_APIKEY
+* </configuration>
+*
+* <commands>
+*     mmbot gif me &lt;query&gt; - Returns an animated gif matching the requested search term.
+* </commands>
+* 
+* <notes>
+*     Ported from https://github.com/github/hubot-scripts/blob/master/src/scripts/giphy.coffee
+* </notes>
+* 
+* <author>
+*     PeteGoo
+* </author>
+*/
+```
+
+The most important and user facing of these is `commands`. At load time, mmbot looks at the `commands` section of each scripts, and build a list of all commands. The included `help.csx` lets a user ask for help across all commands, or with a search. Therefore, documenting the commands make them a lot more discoverable by users.
+
+When documenting commands, here are some best practices:
+
+* Stay on one line. Help commands get sorted, so would insert the second line at an unexpected location, where it probably won't make sense.
+* Refer to the Mmbot as mmbot, even if your mmbot is named something else. It will automatically be replaced with the correct name. This makes it easier to share scripts without having to update docs.
+* For `robot.Respond` documentation, always prefix with `mmbot`. Mmbot will automatically replace this with your robot's name, or the robot's alias if it has one
+* Check out how man pages document themselves. In particular, brackets indicate optional parts, '...' for any number of arguments, etc.
+
+The other sections are more relevant to developers of the bot, particularly dependencies, configuration variables, and notes. All contributions to [mmbot.scripts](https://github.com/mmbot/mmbot.scripts) should include all these sections that are related to getting up and running with the script.
+
+## Persistence
+
+Mmbot has an in-memory key-value store exposed as `robot.Brain` that can be
+used to store and retrieve data by scripts.
+
+```c#
+  robot.Respond("have a beer", msg => {
+    // Get number of beers had (coerced to a number).
+    var beersHad = robot.Brain.Get<int>("totalBeers")
+
+    if(beersHad > 4) 
+    {
+      msg.Reply("I'm too drunk..");
+    }
+    else 
+    {
+      msg.Reply("Sure!")''
+
+      robot.Brain.Set("totalBeers", beersHad + 1);
+    }
+```
+
