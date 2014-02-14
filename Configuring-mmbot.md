@@ -45,9 +45,11 @@ In your runner you need to provide the following configuration parameters
 * MMBOT_JABBR_LOGROOMS - an optional comma delimited list of rooms for mmbot to join and post log messages to
 
 # Configuring HipChat
-[HipChat](http://www.hipchat.com) Hipchat is a commercial product that is free for up to 5 users on their hosted site with paid options for more users. The HipChat implementation in mmbot uses XMPP.
+[HipChat](http://www.hipchat.com) Hipchat is a commercial product that is free for up to 5 users on their hosted site with paid options for more users. The HipChat implementation in mmbot uses XMPP. It can be a bit fiddly to configure so take care to follow the instructions below carefully.
 
-Firstly create an account on HipChat, edit the user profile of the user from Account Settings and set a simple nickname (mention name) like "mmbot" then use the following link to get the XMPP credentials for your account, substituting your sub domain. https://YOUR_SUBDOMAIN.hipchat.com/account/xmpp
+Firstly create an account on HipChat, edit the user profile of the user from Account Settings and set a simple nickname (mention name) like "mmbot" then use the following link to get the XMPP credentials for your account, substituting your sub domain. https://YOUR_SUBDOMAIN.hipchat.com/account/xmpp. You should see a page like the one below:
+
+[[/Images/HipChat/HipChat_XMPP_Page.png|alt=HipChat XMPP Configuration Page]]
 
 Now use the following configuration variables to setup mmbot.
 
@@ -59,6 +61,20 @@ Now use the following configuration variables to setup mmbot.
 * MMBOT_HIPCHAT_PASSWORD - The account password
 * MMBOT_HIPCHAT_ROOMS - A comma delimited list of rooms for mmbot to join e.g. ROOM1,ROOM2,ROOM3
 * MMBOT_HIPCHAT_LOGROOMS - an optional comma delimited list of rooms for mmbot to join and post log messages to
+
+So for the screenshot above that would look like:
+
+```
+[HIPCHAT]
+HOST = chat.hipchat.com
+CONFHOST = conf.hipchat.com
+ROOMNICK = mmbot Bot
+NICK = mmbot
+USERNAME = 70126_494082
+PASSWORD = mysecretpassword
+ROOMS = 70126_mmbot, 70126_test1
+
+```
 
 # Configuring XMPP
 
