@@ -373,7 +373,7 @@ used to store and retrieve data by scripts.
 ```c#
   robot.Respond("have a beer", msg => {
     // Get number of beers had (coerced to a number).
-    var beersHad = robot.Brain.Get<int>("totalBeers")
+    var beersHad = robot.Brain.Get<int>("totalBeers").Result
 
     if(beersHad > 4) 
     {
