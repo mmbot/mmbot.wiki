@@ -97,6 +97,18 @@ The `robot.Hear("badger", ...` callback sends a message exactly as specified reg
 
 If a user Dave says "HAL: open the pod bay doors", `robot.Respond("open the pod bay doors", ...` callback sends a message "Dave: I'm afraid I can't let you do that."
 
+NOTE: This behavior for msg.Reply is only relevant to the XmppAdapter.  Other adapters do not nessecarily prepend the User's name to a reply message.  If your adapter does not, you may, however, do msg.Reply(
+
+```c#
+var robot = Require<Robot>();
+
+robot.Respond("open the pod bay doors", msg => {
+    msg.Reply(msg.Message.User.Name + " I'm afraid I can't let you do that.");
+});
+```
+
+
+
 ## Capturing data
 
 So far, our scripts have had static responses, which while amusing, are boring functionality-wise. `msg.Match` has the result of `match`ing the incoming message against the regular expression. This is just a [Regex thing](http://msdn.microsoft.com/en-us/library/system.text.regularexpressions.regex(v=vs.110).aspx), which ends up being an array with index 0 being the full text matching the expression. If you include capture groups, those will be populated `msg.Match`. For example, if we update a script like:
