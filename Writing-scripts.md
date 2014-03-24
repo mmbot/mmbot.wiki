@@ -97,7 +97,7 @@ The `robot.Hear("badger", ...` callback sends a message exactly as specified reg
 
 If a user Dave says "HAL: open the pod bay doors", `robot.Respond("open the pod bay doors", ...` callback sends a message "Dave: I'm afraid I can't let you do that."
 
-NOTE: This behavior for msg.Reply is only relevant to the XmppAdapter.  Other adapters do not nessecarily prepend the User's name to a reply message.  If your adapter does not, you may, however, do msg.Reply(
+NOTE: This behavior for msg.Reply is only relevant to the XmppAdapter.  Other adapters do not nessecarily prepend the User's name to a reply message.  If your adapter does not, you may, however, do
 
 ```c#
 var robot = Require<Robot>();
