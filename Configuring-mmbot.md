@@ -3,6 +3,8 @@ To configure mmbot to join your chatroom and respond to messages follow the step
 # How configuration works
 In mmbot configuration can be done using the mmbot.ini file, environment variables or by passing key/value parameters to the mmbot Robot in code. When mmbot tries to resolve a configuration variable it will always look in the values passed to it in the ini file or code first then in the environment variable.
 
+The mmbot.ini file is created when you run `mmbot --init` to initialize an mmbot 'instance' directory. The instance directory will contain your mmbot.ini configuration file, scripts and nuget packages.
+
 The ini file approach maps a section and key to the following runtime key: MMBOT_[SECTION]_[KEY]
 
 Below is an example mmbot.ini file for configuring mmbot. This need to reside in the working directory.
@@ -36,6 +38,10 @@ Below are instructions on configuring adapters (chat rooms). Note, you can use m
 
 Firstly create an account on your jabbr instance using the built-in authentication (not via google, twitter etc.)
 
+Install the mmbot.jabbr adapter from nuget by running the following in your instance directory
+```
+nuget install mmbot.jabbr -o packages
+```
 In your runner you need to provide the following configuration parameters
 
 * MMBOT_JABBR_HOST - The hostname of your jabbr instance or the full URL of the jabbr root on your web server without the scheme e.g. jabbr.net or myhost.com/jabbr
@@ -50,6 +56,11 @@ In your runner you need to provide the following configuration parameters
 Firstly create an account on HipChat, edit the user profile of the user from Account Settings and set a simple nickname (mention name) like "mmbot" then use the following link to get the XMPP credentials for your account, substituting your sub domain. https://YOUR_SUBDOMAIN.hipchat.com/account/xmpp. You should see a page like the one below:
 
 [[/Images/HipChat/HipChat_XMPP_Page.png|alt=HipChat XMPP Configuration Page]]
+
+Install the mmbot.hipchat adapter from nuget by running the following in your instance directory
+```
+nuget install mmbot.hipchat -o packages
+```
 
 Now use the following configuration variables to setup mmbot.
 
@@ -84,6 +95,11 @@ The XMPP adapter has been tested against Google Talk.
 
 Firstly setup a google talk account for mmbot, sign into hangouts and add the people you wish mmbot to chat with manually. (In the future this step could be automated by recognising pre-defined domains but an issue would still remain with google apps accounts as the contact's real email address is not used in the XMPP jid name).
 
+Install the mmbot.xmpp adapter from nuget by running the following in your instance directory
+```
+nuget install mmbot.xmpp -o packages
+```
+
 Use the following configuration parameters:
 
 * MMBOT_XMPP_HOST -  Typically gmail.com or your google apps domain e.g. mydomain.com
@@ -93,3 +109,23 @@ Use the following configuration parameters:
 * MMBOT_XMPP_CONFERENCE_SERVER - specifies the conference server to use if joining a room
 * MMBOT_XMPP_ROOMS - A comma separated list of room names that mmbot should join
 * MMBOT_XMPP_LOGROOMS - A comma separated list of room names that mmbot should join and post log messages to
+
+# Configuring Slack
+[Slack](http://slack.com) is a pretty awesome realtime messaging platform by some ex-Flickr guys.
+
+The current version of the Slack adapter is a port of the [Hubot script written by Tiny Spec](https://github.com/tinyspeck/hubot-slack) (the makers of Slack). 
+
+* Add a Hubot integration in your Slack instance from the integrations menu
+* Set the Hubot URL in the integrations page to your hubot url with a path of "/Slack' e.g. http://pathto.myhubot.com:8080/Slack/
+* install the mmbot.slack nuget package from your instance directory using 
+```
+nuget install mmbot.slack -o packages
+```
+* Copy the hubot configuration section and paste it into your mmbot.ini file replacing "HUBOT" with "MMBOT" e.g.
+
+```
+[SLACK]
+MMBOT_SLACK_TOKEN=tH3T0k3nFr0m5l4ck
+MMBOT_SLACK_TEAM=myslackteam
+MMBOT_SLACK_BOTNAME=mmbot
+```
