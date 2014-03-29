@@ -121,6 +121,10 @@ The current version of the Slack adapter is a port of the [Hubot script written 
 ```
 nuget install mmbot.slack -o packages
 ```
+* If you haven't already you will also need to install a router as the Slack adapter used WebHooks to get messages from Slack. Checkout the Configuring the Nancy Router section for more info.
+```
+nuget install mmbot.router.nancy -o packages
+```
 * Copy the hubot configuration section and paste it into your mmbot.ini file replacing "HUBOT" with "MMBOT" e.g.
 
 ```
@@ -129,3 +133,21 @@ MMBOT_SLACK_TOKEN=tH3T0k3nFr0m5l4ck
 MMBOT_SLACK_TEAM=myslackteam
 MMBOT_SLACK_BOTNAME=mmbot
 ```
+
+# Configuring the Nancy Router
+The Router is an http server that is hosted in mmbot for the purpose of servicing web hooks and hosting apis. This is required for certain functionality like GitHub notifications and the Slack adapter. Configuration is as such
+
+Install the nuget package:
+```
+nuget install mmbot.router.nancy -o packages
+```
+Then add the following config to the mmbot.ini
+```
+[ROUTER]
+ENABLED = true
+NAME = Nancy
+HOSTNAME = my.hostname.com
+PORT = 8080
+```
+
+And you're done. Remember to open firewalls etc then go checkout the [[Writing Scripts]] section for info on how to host your http endpoints in mmbot.
