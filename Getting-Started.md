@@ -20,12 +20,8 @@ mmbot
 
 ```
 
-When you need an adapter to talk to your chat rooms
+When you need an adapter to talk to your chat rooms use the nuget command line (you can install it via chocolatey) as long as it is in your "path"
 
-```PowerShell
-scriptcs install mmbot.jabbr
-```
-or if you don't have scriptcs...
 ```PowerShell
 nuget install mmbot.jabbr -o packages
 ```
