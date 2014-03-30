@@ -5,9 +5,6 @@ To get started with mmbot, you can run from source or use NuGet and create your 
 The best plan is to use [chocolatey](https://chocolatey.org/)...
 
 ```PowerShell
-# install scriptcs if you like. mmbot includes what it needs from scriptcs but it makes package installation easier
-cinst scriptcs
-
 # chocolatey can install mmbot globally
 cinst mmbot
 
@@ -23,13 +20,13 @@ mmbot
 When you need an adapter to talk to your chat rooms use the nuget command line (you can install it via chocolatey) as long as it is in your "path"
 
 ```PowerShell
-nuget install mmbot.jabbr -o packages
+c mmbot.jabbr -o packages
 ```
 
 When you want a script that is in nuget
 
 ```PowerShell
-scriptcs install mmbot.scriptit
+markov install mmbot.scriptit -o packages
 ```
 ...or simply drop the .csx file in the "scripts" folder
 ...or even better use the scriptthis and scriptthat scripts to input them inline or pull from a gist!!!
