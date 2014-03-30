@@ -116,7 +116,7 @@ Use the following configuration parameters:
 The current version of the Slack adapter is a port of the [Hubot script written by Tiny Spec](https://github.com/tinyspeck/hubot-slack) (the makers of Slack). 
 
 * Add a Hubot integration in your Slack instance from the integrations menu
-* Set the Hubot URL in the integrations page to your hubot url with a path of "/Slack' e.g. http://pathto.myhubot.com:8080/Slack/
+* Set the Hubot URL in the integrations page to your hubot url with a path of **"/Slack"** e.g. http://pathto.myhubot.com:8080/Slack/
 * install the mmbot.slack nuget package from your instance directory using 
 ```
 nuget install mmbot.slack -o packages
@@ -125,13 +125,13 @@ nuget install mmbot.slack -o packages
 ```
 nuget install mmbot.router.nancy -o packages
 ```
-* Copy the hubot configuration section and paste it into your mmbot.ini file replacing "HUBOT" with "MMBOT" e.g.
+* Copy the hubot configuration section, strip the `HUBOT_SLACK_` from the keys and paste it into your mmbot.ini file under the `[SLACK]` section e.g.
 
 ```
 [SLACK]
-MMBOT_SLACK_TOKEN=tH3T0k3nFr0m5l4ck
-MMBOT_SLACK_TEAM=myslackteam
-MMBOT_SLACK_BOTNAME=mmbot
+TOKEN=tH3T0k3nFr0m5l4ck
+TEAM=myslackteam
+BOTNAME=mmbot
 ```
 
 # Configuring the Nancy Router
