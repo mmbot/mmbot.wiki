@@ -20,13 +20,13 @@ mmbot
 When you need an adapter to talk to your chat rooms use the nuget command line (you can install it via chocolatey) as long as it is in your "path"
 
 ```PowerShell
-c mmbot.jabbr -o packages
+nuget install mmbot.jabbr -o packages
 ```
 
 When you want a script that is in nuget
 
 ```PowerShell
-markov install mmbot.scriptit -o packages
+nuget install mmbot.scriptit -o packages
 ```
 ...or simply drop the .csx file in the "scripts" folder
 ...or even better use the scriptthis and scriptthat scripts to input them inline or pull from a gist!!!
