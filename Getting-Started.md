@@ -29,7 +29,7 @@ When you want a script that is in nuget
 nuget install mmbot.scriptit -o packages
 ```
 ...or simply drop the .csx file in the "scripts" folder
-...or even better use the scriptthis and scriptthat scripts to input them inline or pull from a gist!!!
+...or even better use the scriptthis and scriptgist scripts to input them inline or pull from a gist!!!
 
 See [[Powershell scripts]] for when you want to execute powershell commands.
 
