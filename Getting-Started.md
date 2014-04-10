@@ -44,7 +44,7 @@ To run mmbot as a windows service you will need to reference the mmbot executabl
 
 You'll also need to use the -d or --directory switch to specify where your mmbot initialized directory is located since windows services' working directory is under the system32 folder.  You can skip the -d switch and initialize the system32 directory but it is not recommended.
 
-You will also need to specify the -d or --runAsService switch, to run mmbot as a service - if you omit this parameter then you will get "timeout" errors waiting for the service to start.
+You will also need to specify the -s or --runAsService switch, to run mmbot as a service - if you omit this parameter then you will get "timeout" errors waiting for the service to start.
 
 An example of creating the windows service:
 `> sc create MMBotService binPath= "%ChocolateyInstall%\lib\mmbot.0.9.2\tools\mmbot\mmbot.exe -s -d D:\MMBotData"`
