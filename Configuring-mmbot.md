@@ -1,5 +1,13 @@
 To configure mmbot to join your chatroom and respond to messages follow the steps below for your platform.
 
+* [How Configuration Works](#how-configuration-works)
+* [Configuring Jabbr](#configuring-jabbr)
+* [Configuring HipChat](#configuring-hipchat)
+* [Configuring XMPP](#configuring-xmpp)
+* [Configuring Slack](#configuring-slack)
+* [Configuring the Nancy Router](#configuring-the-nancy-router)
+* [Configuring the Redis Brain](#configuring-the-redis-brain)
+ 
 # How configuration works
 In mmbot configuration can be done using the mmbot.ini file, environment variables or by passing key/value parameters to the mmbot Robot in code. When mmbot tries to resolve a configuration variable it will always look in the values passed to it in the ini file or code first then in the environment variable.
 
@@ -151,3 +159,17 @@ PORT = 8080
 ```
 
 And you're done. Remember to open firewalls etc then go checkout the [[Writing Scripts]] section for info on how to host your http endpoints in mmbot.
+
+# Configuring the Redis Brain
+The 'Brain' is a key-value store used by mmbot to store arbitrary bits of data. By default this uses Akavache to place json files in the Brain folder. You can however switch this out for Redis if you so choose. On windows the installation is as follows.
+
+* Use chocolatey to install Redis `cinst redis-64`
+* Follow the instructions to [install redis as a windows service](https://github.com/kcherenkov/redis-windows-service) (optional) 
+* Install the redis brain nuget package `nuget install mmbot.redisbrain -o packages`
+* Enter the following configuration for the brain
+```
+[BRAIN]
+NAME = REDIS
+```
+
+Now all [calls to the Brain](Writing-scripts#persistence) should persist to Redis.
