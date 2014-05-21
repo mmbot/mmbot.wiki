@@ -142,6 +142,15 @@ TEAM=myslackteam
 BOTNAME=mmbot
 ```
 
+To really get the most out of Slack you should using the post message api and set up the "Slack Commands" integration type. The post message api approach makes posting messages more reliable and requires a user token from the api documentation page. The Slack Commands allows mmbot to reply to /mmbot so that your messages to him don't appear but also this approach works in private rooms and DMs in the SlackBot channel.
+
+The extra config looks like:
+```
+USEPOSTMESSAGE = true
+USERTOKEN = xoxp-654654323132-4554643645-686454-4534
+COMMANDTOKENS = JKLNHknsdfnz07aworetnadfg890
+```
+
 # Configuring the Nancy Router
 The Router is an http server that is hosted in mmbot for the purpose of servicing web hooks and hosting apis. This is required for certain functionality like GitHub notifications and the Slack adapter. Configuration is as such
 
