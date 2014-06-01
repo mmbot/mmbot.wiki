@@ -74,7 +74,7 @@ It wouldn't be called for:
 
 ## Send & reply
 
-The `msg` parameter is, despite the name, an instance of [IResponse](/mmbot.core/Response.cs). With it, you can `Send` a message back to the room the `msg` came from, `Emote` a message to a room (If the given adapter supports it), or `Reply` to the person that sent the message. For example:
+The `msg` parameter is, despite the name, an instance of [IResponse](https://github.com/mmbot/mmbot/blob/master/MMBot.Core/Response.cs). With it, you can `Send` a message back to the room the `msg` came from, `Emote` a message to a room (If the given adapter supports it), or `Reply` to the person that sent the message. For example:
 
 ```c#
 var robot = Require<Robot>();
@@ -398,4 +398,3 @@ used to store and retrieve data by scripts.
       robot.Brain.Set("totalBeers", beersHad + 1);
     }
 ```
-
