@@ -133,7 +133,7 @@ robot.Respond("open the (.*) doors", msg => {
 
 ## Making HTTP calls
 
-MMBot can make HTTP calls on your behalf to integrate & consume third party APIs. This can be through an instance of [HttpWrapper](/mmbot.Core/HttpWrapper.cs) available at `robot.Http`. The simplest case looks like:
+MMBot can make HTTP calls on your behalf to integrate & consume third party APIs. This can be through an instance of [HttpWrapper](https://github.com/mmbot/mmbot/blob/master/MMBot.Core/HttpWrapper.cs) available at `robot.Http`. The simplest case looks like:
 
 
 ```c#
