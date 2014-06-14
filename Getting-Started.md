@@ -22,8 +22,17 @@ When you need an adapter to talk to your chat rooms use the nuget command line (
 ```PowerShell
 nuget install mmbot.jabbr -o packages
 ```
+To browse the script repository from the mmbot prompt or chat room
 
-When you want a script that is in nuget
+```
+mmbot scripts
+```
+To install a script from the repository
+```
+mmbot download script ascii
+```
+
+When you want a script that is in nuget (from the command line in the mmbot instance path)
 
 ```PowerShell
 nuget install mmbot.scriptit -o packages
