@@ -59,11 +59,13 @@ In your runner you need to provide the following configuration parameters
 * MMBOT_JABBR_LOGROOMS - an optional comma delimited list of rooms for mmbot to join and post log messages to
 
 # Configuring HipChat
-[HipChat](http://www.hipchat.com) Hipchat is a commercial product that is free for up to 5 users on their hosted site with paid options for more users. The HipChat implementation in mmbot uses XMPP. It can be a bit fiddly to configure so take care to follow the instructions below carefully.
+[HipChat](http://www.hipchat.com) HipChat is a commercial product that is free for up to 5 users on their hosted site with paid options for more users. The HipChat implementation in mmbot uses XMPP. It can be a bit fiddly to configure so take care to follow the instructions below carefully.
 
-Firstly create an account on HipChat, edit the user profile of the user from Account Settings and set a simple nickname (mention name) like "mmbot" then use the following link to get the XMPP credentials for your account, substituting your sub domain. https://YOUR_SUBDOMAIN.hipchat.com/account/xmpp. You should see a page like the one below:
+Firstly create an account on HipChat, edit the user profile of the user from Account Settings and set a simple nickname (mention name) like "mmbot". Then use the following link to get the XMPP credentials for your account, substituting your sub domain. 
 
-[[/Images/HipChat/HipChat_XMPP_Page.png|alt=HipChat XMPP Configuration Page]]
+https://YOUR_SUBDOMAIN.hipchat.com/account/api
+
+On that page will be your API token. You will need that, the email address and password for the account.
 
 Install the mmbot.hipchat adapter from nuget by running the following in your instance directory
 ```
@@ -72,27 +74,17 @@ nuget install mmbot.hipchat -o packages
 
 Now use the following configuration variables to setup mmbot.
 
-* MMBOT_HIPCHAT_HOST - The Chat "Connect Host" from the above link without scheme etc. e.g. chat.hipchat.com
-* MMBOT_HIPCHAT_CONFHOST - The "Conference (MUC) domain"
-* MMBOT_HIPCHAT_NICK - The nickname of the user which the bot should respond to e.g. mmbot
-* MMBOT_HIPCHAT_ROOMNICK - The "Room nickmname" value. Typically the full name of the user.
-* MMBOT_HIPCHAT_USERNAME - The username from the above link
+* MMBOT_HIPCHAT_EMAIL - The email address used to sign into HipChat
 * MMBOT_HIPCHAT_PASSWORD - The account password
-* MMBOT_HIPCHAT_ROOMS - A comma delimited list of rooms for mmbot to join e.g. ROOM1,ROOM2,ROOM3
-* MMBOT_HIPCHAT_LOGROOMS - an optional comma delimited list of rooms for mmbot to join and post log messages to
+* MMBOT_HIPCHAT_AUTHTOKEN - The API token from the above link
 
-So for the screenshot above that would look like:
+An example configuration would be:
 
 ```
 [HIPCHAT]
-HOST = chat.hipchat.com
-CONFHOST = conf.hipchat.com
-ROOMNICK = mmbot Bot
-NICK = mmbot
-USERNAME = 70126_494082
+EMAIL = mmbot@botmail.com
 PASSWORD = mysecretpassword
-ROOMS = 70126_mmbot, 70126_test1
-
+AUTHTOKEN = jTuaEXYy8drTGbabHMYfWsciivNpNxkKbv6f5ov
 ```
 
 # Configuring XMPP
