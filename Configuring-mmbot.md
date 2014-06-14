@@ -59,13 +59,13 @@ In your runner you need to provide the following configuration parameters
 * MMBOT_JABBR_LOGROOMS - an optional comma delimited list of rooms for mmbot to join and post log messages to
 
 # Configuring HipChat
-[HipChat](http://www.hipchat.com) HipChat is a commercial product that is free for up to 5 users on their hosted site with paid options for more users. The HipChat implementation in mmbot uses XMPP. It can be a bit fiddly to configure so take care to follow the instructions below carefully.
+[HipChat](http://www.hipchat.com) HipChat is a commercial product that is free for up to 5 users on their hosted site with paid options for more users. The HipChat implementation in mmbot uses XMPP.
 
-Firstly create an account on HipChat, edit the user profile of the user from Account Settings and set a simple nickname (mention name) like "mmbot". Then use the following link to get the XMPP credentials for your account, substituting your sub domain. 
+Firstly create an account on HipChat, edit the user profile of the user from Account Settings and set a simple nickname (mention name) like "mmbot". Then use the following link to get the APIv2 authorization token for your account, substituting your sub domain. 
 
 https://YOUR_SUBDOMAIN.hipchat.com/account/api
 
-On that page will be your API token. You will need that, the email address and password for the account.
+On that page will be your APIv2 token. You will need that, the email address and password for the account.
 
 Install the mmbot.hipchat adapter from nuget by running the following in your instance directory
 ```
