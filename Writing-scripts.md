@@ -12,6 +12,11 @@ There are three main sources to load scripts from:
 
 There is also the scriptthis script which allows executing a script from a gist.
 
+When writing scripts (or even when you run mmbot for real) you can tell the bot to watch for file changes and automatically reload scripts. Just run mmbot like this
+```
+mmbot --watch
+```
+
 Instructions for writing your own scripts can be found below.
 
 ## Anatomy of a script
