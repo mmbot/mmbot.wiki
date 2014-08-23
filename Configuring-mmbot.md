@@ -182,18 +182,18 @@ As of version 0.9.8.2 mmBot supports using NuGet to manage your more complicated
 
 ```
 [NUGET]
-REPOS = <repo url 1>,<repo url2>,etc.#no spaces between feed names, just commas.
+REPOS = \<repo url 1\>,\<repo url2\>,etc.#no spaces between feed names, just commas.
 ```
 
 *  Enter the following configuration in the NUGET section to tell mmBot whether to automatically restart after updating a package, or to wait until explicitly told to restart:
 ```
-RESET = <true|false>
+RESET = \<true|false\>
 ```
 
 * Enter the following configuration in the NUGET section to give mmBot aliases to use for your packages:
 
 ```
-PACKAGE_ALIASES = <alias 1>=<packageName 1>,<alias 2>=<packageName 2>,etc.#no spaces between aliases, just commas
+PACKAGE_ALIASES = \<alias 1\>=\<packageName 1\>,\<alias 2\>=\<packageName 2\>,etc.#no spaces between aliases, just commas
 ```
 
-This allows you to alias a package that looks something like "<CompanyName>.DevOps.Automation.mmBot.Scripts" to "<CompanyName Abbreviation>Scripts" so that you can update them by just typing "mmBot update package <CompanyName Abbreviation>Scripts restart" rather than the full namespace of the NuGet package.
+This allows you to alias a package that looks something like "\<CompanyName\>.DevOps.Automation.mmBot.Scripts" to "\<CompanyName Abbreviation\>Scripts" so that you can update them by just typing "mmBot update package \<CompanyName Abbreviation\>Scripts restart" rather than the full namespace of the NuGet package.
