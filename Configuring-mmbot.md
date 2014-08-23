@@ -174,3 +174,26 @@ NAME = REDIS
 ```
 
 Now all [calls to the Brain](Writing-scripts#persistence) should persist to Redis.
+
+# Configuring NuGet
+As of version 0.9.8.2 mmBot supports using NuGet to manage your more complicated scripts that are written using IMMBotScript and uploaded to a NuGet feed rather than .csx scripts . It also allows you to add new adapters, brains, or other mmBot plugins/scripts using mmBot itself rather than Chocolatey or NuGet from the command line.
+
+* Enter the following configuration for the NUGET section of mmBot.ini to define your package sources:
+
+```
+[NUGET]
+REPOS = <repo url 1>,<repo url2>,etc.#no spaces between feed names, just commas.
+```
+
+*  Enter the following configuration in the NUGET section to tell mmBot whether to automatically restart after updating a package, or to wait until explicitly told to restart:
+```
+RESET = <true|false>
+```
+
+* Enter the following configuration in the NUGET section to give mmBot aliases to use for your packages:
+
+```
+PACKAGE_ALIASES = <alias 1>=<packageName 1>,<alias 2>=<packageName 2>,etc.#no spaces between aliases, just commas
+```
+
+This allows you to alias a package that looks something like "<CompanyName>.DevOps.Automation.mmBot.Scripts" to "<CompanyName Abbreviation>Scripts" so that you can update them by just typing "mmBot update package <CompanyName Abbreviation>Scripts restart" rather than the full namespace of the NuGet package.
