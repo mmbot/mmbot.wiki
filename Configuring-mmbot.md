@@ -7,6 +7,7 @@ To configure mmbot to join your chatroom and respond to messages follow the step
 * [Configuring Slack](#configuring-slack)
 * [Configuring the Nancy Router](#configuring-the-nancy-router)
 * [Configuring the Redis Brain](#configuring-the-redis-brain)
+* [Configuring NuGet](#configuring-nuget)
  
 # How configuration works
 In mmbot configuration can be done using the mmbot.ini file, environment variables or by passing key/value parameters to the mmbot Robot in code. When mmbot tries to resolve a configuration variable it will always look in the values passed to it in the ini file or code first then in the environment variable.
