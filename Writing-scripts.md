@@ -29,7 +29,7 @@ When you initialised your mmbot directory using `mmbot --init`, the generator al
 OR
  
 * Be a compiled class that implements `IMMBotScript``` from the `mmbot.core` nuget package.
-* Be located in a dll file that begins with "mmbot."
+* Be located in a dll file that begins with "mmbot." or has ".mmbot." somewhere in the filename
 * Be located in a NuGet package in the `packages` folder beside the mmbot.exe file
 
 For .csx scripts, your script must have a `Require` statement as below.
