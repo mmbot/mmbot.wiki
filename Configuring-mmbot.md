@@ -141,7 +141,6 @@ nuget install mmbot.router.nancy -o packages
 [SLACK]
 TOKEN=tH3T0k3nFr0m5l4ck
 TEAM=myslackteam
-BOTNAME=mmbot
 ```
 
 To really get the most out of Slack you should using the post message api and set up the "Slash Commands" integration type. The post message api approach makes posting messages more reliable and requires a user token from the api documentation page (https://api.slack.com/ under the Authentication section). The Slash Commands allows mmbot to reply to /mmbot so that your messages to him don't appear but also this approach works in private rooms and DMs in the SlackBot channel.
