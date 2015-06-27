@@ -16,6 +16,15 @@ The mmbot.ini file is created when you run `mmbot --init` to initialize an mmbot
 
 The ini file approach maps a section and key to the following runtime key: MMBOT_[SECTION]_[KEY]
 
+Below is the basic robot name configuring the bot name in command. e.g. `mmbot: echo hi`
+
+```c#
+
+[ROBOT]
+NAME=mmbot
+
+```
+
 Below is an example mmbot.ini file for configuring mmbot. This need to reside in the working directory.
 
 ```
